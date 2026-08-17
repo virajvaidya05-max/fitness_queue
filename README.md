@@ -1,2 +1,2 @@
 # fitness_queue
-A simple FastAPI web app for managing a fitness queue. It records each person's queue number, current time, name, email, age, BMI, blood report, and fitness stats including max pushups, pullups, and squats.
+Fitness Queue is a simple FastAPI-based web application that allows users to add and manage people in a queue for fitness and health assessment. The app records each person's queue number, current time, name, email, age, BMI, blood report, and fitness performance details such as maximum pushup count, pullup count, and squat count. It uses a basic HTML form and displays all submitted entries in a table, making it easy to track participants in order.
