@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Queue</title>
+<style>
+  :root {
+    --ink: #1c1f1a;
+    --paper: #eef0e6;
+    --line: #1c1f1a;
+    --accent: #3f6b3f;
+    --accent-dim: #cdd8c2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Courier New", ui-monospace, monospace;
+    padding: 2rem 1rem 4rem;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 {
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.25rem;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 0.6rem;
+  }
+  .sub {
+    margin: 0 0 2rem;
+    font-size: 0.85rem;
+    color: #55594f;
+  }
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    background: #fff;
+    border: 2px solid var(--ink);
+    padding: 1rem;
+    margin-bottom: 2rem;
+  }
+  form label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.7rem;
+    gap: 0.25rem;
+  }
+  input {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #9aa08c;
+    background: var(--paper);
+  }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button {
+    grid-column: 1 / -1;
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.6rem;
+    border: 2px solid var(--ink);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { background: var(--ink); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid var(--ink);
+    padding: 0.45rem 0.5rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: var(--accent-dim);
+    font-weight: 700;
+    font-size: 0.7rem;
+  }
+  tbody tr:nth-child(even) { background: #f5f6ef; }
+  .empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: #7a7f6e;
+    border: 1px dashed #9aa08c;
+  }
+  .note {
+    margin-top: 2rem;
+    font-size: 0.72rem;
+    color: #7a7f6e;
+    line-height: 1.5;
+  }
+  .clear {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: #8a2f2f;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  @media (max-width: 560px) {
+    form { grid-template-columns: 1fr; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fitness Queue</h1>
+  <p class="sub">Data is stored only in this browser (localStorage) — nothing is shared or synced.</p>
+
+  <form id="add-form">
+    <label>Name <input name="name" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Age <input name="age" type="number" min="0" required></label>
+    <label>BMI <input name="bmi" type="number" step="0.1" required></label>
+    <label>Blood Report <input name="blood" required></label>
+    <label>Max Pushups <input name="pushups" type="number" min="0" required></label>
+    <label>Max Pullups <input name="pullups" type="number" min="0" required></label>
+    <label>Max Squats <input name="squats" type="number" min="0" required></label>
+    <button type="submit">Add Person</button>
+  </form>
+
+  <div id="table-holder"></div>
+  <div class="note">
+    <span class="clear" id="clear-btn">Clear all entries</span>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "fitness_queue_people";
+
+  function loadPeople() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function savePeople(people) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(people));
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function render() {
+    const people = loadPeople();
+    const holder = document.getElementById("table-holder");
+
+    if (people.length === 0) {
+      holder.innerHTML = '<div class="empty">No entries yet — add someone above.</div>';
+      return;
+    }
+
+    const rows = people.map(p => `
+      <tr>
+        <td>${p.q}</td><td>${p.time}</td><td>${escapeHtml(p.name)}</td>
+        <td>${escapeHtml(p.email)}</td><td>${escapeHtml(p.age)}</td>
+        <td>${escapeHtml(p.bmi)}</td><td>${escapeHtml(p.blood)}</td>
+        <td>${escapeHtml(p.pushups)}</td><td>${escapeHtml(p.pullups)}</td>
+        <td>${escapeHtml(p.squats)}</td>
+      </tr>`).join("");
+
+    holder.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Que</th><th>Time</th><th>Name</th><th>Email</th><th>Age</th>
+            <th>BMI</th><th>Blood</th><th>Pushups</th><th>Pullups</th><th>Squats</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  document.getElementById("add-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target;
+    const people = loadPeople();
+    people.push({
+      q: people.length + 1,
+      time: new Date().toLocaleTimeString(),
+      name: f.name.value,
+      email: f.email.value,
+      age: f.age.value,
+      bmi: f.bmi.value,
+      blood: f.blood.value,
+      pushups: f.pushups.value,
+      pullups: f.pullups.value,
+      squats: f.squats.value
+    });
+    savePeople(people);
+    f.reset();
+    render();
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", () => {
+    if (confirm("Clear all entries from this browser?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
