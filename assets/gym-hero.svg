@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+<title id="title">Strength training in the gym</title>
+<desc id="desc">A graphic illustration of two adult bodybuilders posing in a gym under warm overhead lights.</desc>
+<defs>
+  <linearGradient id="wall" x2="0.9" y2="1"><stop stop-color="#101a20"/><stop offset="1" stop-color="#29343b"/></linearGradient>
+  <linearGradient id="skin" x2="0.8" y2="1"><stop stop-color="#efb981"/><stop offset="0.5" stop-color="#b46b47"/><stop offset="1" stop-color="#754434"/></linearGradient>
+  <linearGradient id="shirt" x2="0.9" y2="1"><stop stop-color="#354650"/><stop offset="1" stop-color="#111b22"/></linearGradient>
+  <pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20L20 0M-5 5L5-5M15 25L25 15" stroke="#9ab0b6" stroke-opacity=".12" stroke-width="1"/></pattern>
+  <g id="arm" fill="url(#skin)" stroke="#593a30" stroke-width="2" stroke-linejoin="round">
+    <path d="M126 132 C111 119 99 118 88 124 L70 134 L63 112 L69 85 L82 72 L81 60 L72 54 L60 59 L49 79 L39 111 Q33 136 46 151 Q62 168 86 164 L117 155 Z"/>
+    <path d="M48 116 Q58 108 69 114 L73 128 Q61 124 49 131" fill="#d78e60" stroke="none"/>
+    <path d="M72 139 Q89 119 105 130 Q113 139 106 150 Q91 156 76 151" fill="#d58b5e" stroke="none"/>
+    <path d="M52 83L62 72L69 69M61 63L71 64L76 69M44 134Q53 148 70 150" fill="none" stroke="#86523b" stroke-width="3"/>
+  </g>
+  <g id="athlete">
+    <use href="#arm"/><use href="#arm" transform="translate(300 0) scale(-1 1)"/>
+    <path d="M132 104L129 123 Q108 126 105 145 L115 187 L122 219 L113 269 L187 269 L178 219 L185 187 L195 145 Q192 126 171 123 L168 104Z" fill="url(#skin)" stroke="#593a30" stroke-width="2"/>
+    <path d="M125 124 L134 119 Q149 142 166 119 L175 124 L183 133 Q175 151 177 174 L181 192 L175 215 L184 252 Q150 262 116 252 L125 215 L119 192 L123 174 Q125 151 117 133Z" fill="url(#shirt)" stroke="#111b22" stroke-width="2"/>
+    <path d="M128 141Q140 151 149 151Q159 151 172 141M124 182Q150 193 176 182M126 216Q150 225 174 216" fill="none" stroke="#52636b" stroke-width="2"/>
+    <path d="M118 250Q150 258 182 250L190 306H153L150 274L146 306H110Z" fill="#17242b" stroke="#0d171d" stroke-width="2"/>
+    <path d="M130 71 Q130 52 150 49 Q170 52 170 71 L167 94 Q163 108 150 114 Q137 108 133 94Z" fill="url(#skin)" stroke="#593a30" stroke-width="2"/>
+    <path d="M130 74Q125 51 141 45Q157 38 170 53L173 72L165 65L157 60L143 65L134 64Z" fill="#30231f"/>
+    <path d="M137 80L144 79M156 79L163 80M145 98Q150 100 156 97" stroke="#6d4232" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+</defs>
+<path fill="url(#wall)" d="M0 0H1000V360H0Z"/>
+<path fill="url(#mesh)" d="M0 0H1000V360H0Z"/>
+<g fill="none" stroke="#71838a" stroke-opacity=".35" stroke-width="5"><path d="M455 0L520 360M650 0L680 360M842 0L830 360M995 0L950 360M450 45H1000M470 220H1000"/><path d="M470 310H1000"/></g>
+<g fill="#f6b95c" opacity=".8"><path d="M500 19H610L603 24H505Z"/><path d="M724 19H834L827 24H729Z"/><path d="M906 19H991L987 24H911Z"/></g>
+<g opacity=".3" fill="none" stroke="#9db0b6" stroke-width="6"><path d="M930 95V305M978 95V305M922 105H987M922 278H987"/><path d="M465 263H1000"/></g>
+<use href="#athlete" transform="translate(752 66) scale(.92)" opacity=".85"/>
+<use href="#athlete" transform="translate(482 4) scale(1.18)"/>
+<path d="M0 350H1000" stroke="#e8a54b" stroke-opacity=".5" stroke-width="3"/>
+</svg>
