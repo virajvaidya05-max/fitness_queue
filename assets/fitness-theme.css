@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--bg:#10171c;--panel:#1a252c;--line:#34434b;--ink:#f1f4f2;--muted:#afbdc3;--accent:#f4b354;--accent-ink:#20170b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{width:min(1120px,100%);margin:auto;padding:24px clamp(14px,4vw,48px) 56px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:flex;align-items:center;padding:clamp(24px,5vw,52px);border:1px solid var(--line);border-radius:20px;background-color:#172128;background-image:linear-gradient(90deg,#111a20 0%,rgba(17,26,32,.97) 28%,rgba(17,26,32,.70) 48%,rgba(17,26,32,.04) 78%),url('./gym-hero.svg');background-size:cover;background-position:center}
+.hero-copy{max-width:490px}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.brand-mark{width:36px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0;color:var(--ink)}
+.hero p{margin:0;color:#d5dfe1;max-width:38ch;font-size:clamp(1rem,2vw,1.16rem)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 26px}
+.quote{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.quote-icon{width:28px;height:28px;flex:none;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quote p{margin:0;font-weight:650;font-size:.98rem}.quote small{display:block;margin-top:5px;color:var(--muted);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);margin:0 0 18px}
+h2{font-size:1.35rem;letter-spacing:-.025em;margin:0 0 4px}.sub,.note{color:var(--muted);font-size:.86rem;margin:0 0 16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:transparent;border:0;padding:0;margin:0}
+form label{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:650;color:#dce4e6}
+input{width:100%;min-width:0;border:1px solid #45565f;border-radius:9px;background:#10191f;color:var(--ink);padding:10px 12px;font:inherit;font-weight:400}
+input:focus,button:focus-visible,.clear:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{grid-column:1/-1;border:0;border-radius:9px;padding:11px 16px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:750;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+#table-holder,.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.85rem;background:#152027}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--accent);font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;background:#202e35}tbody tr:nth-child(even){background:#1a272f}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #45565f;border-radius:10px}
+.clear{display:inline-block;margin-top:14px;color:var(--muted);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;background:transparent;padding:0;border:0}.clear:hover{color:var(--accent)}
+@media(max-width:700px){.hero{min-height:260px;background-image:linear-gradient(90deg,rgba(17,26,32,.97),rgba(17,26,32,.80) 54%,rgba(17,26,32,.28)),url('./gym-hero.svg');background-position:68% center}.quotes{grid-template-columns:1fr;gap:8px}.quote{padding:12px 15px}}
+@media(max-width:480px){form{grid-template-columns:1fr}.wrap{padding-top:12px}.hero{border-radius:14px}}
